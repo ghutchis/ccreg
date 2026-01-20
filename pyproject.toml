@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ccreg"
+version = "0.1.0"
+authors = [
+    { name = "Geoffrey Hutchison", email = "ghutchis@pitt.edu" }
+]
+description = "Computational chemistry registration system built on lwreg"
+readme = "README.md"
+dependencies = [
+    "cclib >= 1.8",
+    "Click",
+    "numpy"
+, "lwreg @ git+https://github.com/rinikerlab/lightweight-registration.git"]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+
+[project.optional-dependencies]
+postgresql = ["psycopg"]
+
+[project.urls]
+Homepage = "https://github.com/ghutchis/ccreg"
+Issues = "https://github.com/ghutchis/ccreg/issues"
+
+[project.scripts]
+ccreg = "ccreg.ccreg:cli"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["win-64", "linux-64", "osx-64", "osx-arm64"]
+
+[tool.pixi.pypi-dependencies]
+ccreg = { path = ".", editable = true }
+
+[tool.pixi.environments]
+default = { solve-group = "default" }
+postgresql = { features = ["postgresql"], solve-group = "default" }
+
+[tool.pixi.tasks]
+
+[tool.pixi.dependencies]
+tqdm = ">=4.67.1,<5"
+rdkit = ">=2025.9.4,<2026"
